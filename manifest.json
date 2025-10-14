@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Indexer",
+  "description": "Adds index numbers to tab titles and keeps them updated.",
+  "version": "1.0",
+  "permissions": ["tabs", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tab Indexer"
+  },
+  "host_permissions": ["<all_urls>"]
+}
