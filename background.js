@@ -29,7 +29,11 @@ function updateAllWindows() {
 chrome.tabs.onCreated.addListener(updateAllWindows);
 chrome.tabs.onRemoved.addListener(updateAllWindows);
 chrome.tabs.onMoved.addListener(updateAllWindows);
-chrome.tabs.onUpdated.addListener(updateAllWindows);
+chrome.tabs.onUpdated.addListener((_tabId, changeInfo) => {
+    if (changeInfo.status === "complete") {
+        updateAllWindows();
+    }
+});
 chrome.windows.onCreated.addListener(updateAllWindows);
 chrome.windows.onRemoved.addListener(updateAllWindows);
 chrome.tabs.onDetached.addListener(updateAllWindows);

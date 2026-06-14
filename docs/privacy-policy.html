@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Indexer — Privacy Policy</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #202124;
+    }
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; }
+    a { color: #1a73e8; }
+  </style>
+</head>
+<body>
+  <h1>Tab Indexer — Privacy Policy</h1>
+  <p><strong>Last updated:</strong> June 8, 2026</p>
+
+  <p>
+    Tab Indexer is a Chrome extension that adds sequential index numbers to browser tab titles.
+    This privacy policy explains how the extension handles information.
+  </p>
+
+  <h2>Data collection</h2>
+  <p>
+    Tab Indexer does <strong>not</strong> collect, store, or transmit any personal or browsing data.
+    The extension does not use analytics, accounts, or external servers.
+  </p>
+
+  <h2>Network activity</h2>
+  <p>
+    Tab Indexer makes <strong>no network requests</strong>. All processing happens locally in your browser.
+  </p>
+
+  <h2>How the extension works</h2>
+  <p>
+    Tab Indexer reads tab order within each browser window and injects a small script into open web pages
+    to prepend an index number (for example, <code>(1)</code>, <code>(2)</code>) to each page's title.
+    Title changes are applied only in your browser and are not sent anywhere.
+  </p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>tabs</strong> — Used to read tab order per window so each tab can receive the correct index number.</li>
+    <li><strong>scripting</strong> — Used to update each page's <code>document.title</code> with its index number.</li>
+    <li><strong>Host access (&lt;all_urls&gt;)</strong> — Required to apply title indexing to regular web pages you have open. Chrome internal pages (such as <code>chrome://</code> URLs) are skipped.</li>
+  </ul>
+
+  <h2>Data sharing</h2>
+  <p>
+    Tab Indexer does not share any data with third parties because it does not collect any data.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes, the updated version will be posted at this URL with a revised date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions or concerns can be reported via
+    <a href="https://github.com/Enigama/tab-indexer/issues">GitHub Issues</a>.
+  </p>
+</body>
+</html>

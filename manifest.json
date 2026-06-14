@@ -2,13 +2,23 @@
   "manifest_version": 3,
   "name": "Tab Indexer",
   "description": "Adds index numbers to tab titles and keeps them updated.",
-  "version": "1.0",
+  "version": "1.0.0",
   "permissions": ["tabs", "scripting"],
   "background": {
     "service_worker": "background.js"
   },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
   "action": {
-    "default_title": "Tab Indexer"
+    "default_title": "Tab Indexer",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
   },
   "host_permissions": ["<all_urls>"]
 }
