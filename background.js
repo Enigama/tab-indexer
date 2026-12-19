@@ -3,15 +3,29 @@ function updateTitle(index) {
     document.title = `(${index}) ${original}`;
 }
 
+function isScriptableUrl(url) {
+    return (
+        !!url &&
+        !/^chrome/.test(url) &&
+        !url.startsWith("chrome-extension") &&
+        !url.startsWith("https://chromewebstore.google.com") &&
+        !url.startsWith("https://chrome.google.com/webstore")
+    );
+}
+
 function updateTabsInWindow(windowId) {
     chrome.tabs.query({ windowId }, (tabs) => {
         tabs.forEach((tab, index) => {
-            if (!/^chrome/.test(tab.url) && !tab.url.startsWith("chrome-extension")) {
-                chrome.scripting.executeScript({
-                    target: { tabId: tab.id },
-                    func: updateTitle,
-                    args: [index + 1],
-                });
+            if (isScriptableUrl(tab.url)) {
+                chrome.scripting
+                    .executeScript({
+                        target: { tabId: tab.id },
+                        func: updateTitle,
+                        args: [index + 1],
+                    })
+                    .catch(() => {
+                        // Some pages (e.g. the extensions gallery) can't be scripted; ignore.
+                    });
             }
         });
     });
